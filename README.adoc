@@ -1176,6 +1176,12 @@ https://www.linkedin.com/company/selise/[LinkedIn]
 |https://shellbeehaken.com/[Website]
 |Please update
 
+|Shomoy (ATAULLAH Digital)
+|Dhaka, Bangladesh
+|Next.js, TypeScript, Python, n8n, Docker, LLM, Voice AI
+|https://www.shomoy.io/[Website]
+|2-9
+
 |Silicon Orchard Limited
 |House 01, Avenue 01, Block D, Section 11, Mirpur, Dhaka 1216, Bangladesh
 |PHP, NodeJS, ReactJS, Blockchain, Android, iOS
