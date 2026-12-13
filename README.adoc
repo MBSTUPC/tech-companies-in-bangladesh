@@ -1393,6 +1393,12 @@ https://www.linkedin.com/company/tigerit-bangladesh-limited/[LinkedIn]
 |https://www.trivaitltd.com/[Website]
 |Please update
 
+|Trusty.bd
+|Dhaka, Bangladesh
+|React, Node.js, TypeScript
+|https://trusty.bd[Website]
+|Please update
+
 |===
 
 <<top, Back to Top>>
