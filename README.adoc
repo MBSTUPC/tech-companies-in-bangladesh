@@ -813,6 +813,12 @@ https://www.facebook.com/hellokompass[Facebook]
 |http://liilab.com[Website]
 |Please update
 
+|LogicArray
+|7 K.D.A. Avenue, Munna Tower, Khulna 9100
+|Web App, Mobile App, DevOps, Cloud
+|https://logicarray.net[Website]
+|Please update
+
 |===
 
 <<top, Back to Top>>
