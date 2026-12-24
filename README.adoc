@@ -10,6 +10,8 @@ List of tech companies to help developers to find jobs.
 - Always fill in the *Software Engineer Headcount* column. Enter the number of software engineers, not the company's total employee count. An estimate or range (e.g., `50+` or `50-100`) is fine. If you don't know, enter `Unknown` instead of leaving the cell blank.
 - Create a pull request.
 
+The PR template check posts a reminder if a pull request description is missing any checked checklist items. Edit the PR description to complete the checklist; the reminder is removed once all items are checked.
+
 Jump To:
 
 <<a_to_c, Alphabetical Order: A - C>>

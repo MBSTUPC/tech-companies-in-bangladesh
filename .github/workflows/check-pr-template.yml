@@ -1,0 +1,67 @@
+name: Check PR template
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-template-${{ github.event.pull_request.number }}
+
+jobs:
+  check-template:
+    runs-on: ubuntu-latest
+    steps:
+      # Use only GitHub API data so fork PRs can get comments without running their code.
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const repo = context.repo;
+            const number = context.payload.pull_request.number;
+            const { data: pr } = await github.rest.pulls.get({ ...repo, pull_number: number });
+            if (pr.state !== 'open') return;
+
+            const { data: template } = await github.rest.repos.getContent({
+              ...repo,
+              path: '.github/pull_request_template.md',
+              ref: pr.base.sha,
+              headers: { accept: 'application/vnd.github.raw+json' },
+            });
+
+            const checklist = (text, states) =>
+              text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/).flatMap(line => {
+                const item = line.match(/^- \[([ xX])\] (.+)$/);
+                return item && states.includes(item[1]) ? [item[2].trim()] : [];
+              });
+            const required = checklist(template, ' ');
+            if (!required.length) throw new Error('The PR template has no unchecked checklist items.');
+            const checked = new Set(checklist(pr.body ?? '', 'xX'));
+            const missing = required.filter(item => !checked.has(item));
+
+            const marker = '<!-- pr-template-reminder -->';
+            const issue = { ...repo, issue_number: number };
+            const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });
+            const reminder = comments.find(comment =>
+              comment.user?.login === 'github-actions[bot]' && comment.body?.startsWith(marker)
+            );
+
+            if (!missing.length) {
+              if (reminder) await github.rest.issues.deleteComment({ ...repo, comment_id: reminder.id });
+              return;
+            }
+
+            const body = [
+              marker,
+              'Please edit the PR description to include and complete these items from the PR template:',
+              '',
+              ...missing.map(item => `- [ ] ${item}`),
+            ].join('\n');
+
+            if (!reminder) {
+              await github.rest.issues.createComment({ ...issue, body });
+            } else if (reminder.body !== body) {
+              await github.rest.issues.updateComment({ ...repo, comment_id: reminder.id, body });
+            }
