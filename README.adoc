@@ -487,6 +487,12 @@ https://www.linkedin.com/company/era-infotech-ltd/posts/[LinkedIn]
 |https://figlab.io/[Website]
 |Number of engineers, e.g. 30+
 
+|Fixible IT
+|138 Kamal Ataturk Avenue, Banani, Dhaka
+|Next.js, React, TypeScript, WordPress, WooCommerce, PHP, n8n
+|https://fixibleit.com/[Website]
+|Unknown
+
 |Flinkeo
 |Remote
 |Next.js, React, Python
