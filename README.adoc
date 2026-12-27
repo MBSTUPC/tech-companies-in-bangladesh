@@ -361,6 +361,12 @@ https://chaldal.com/[Main Website]
 |http://www.databizsoftware.com/[Website]
 |Number of engineers, e.g. 30+
 
+|DeckVPS
+|Kent, WA 98032, USA (Remote)
+|SSH, RDP, VNC, SFTP, Apache Guacamole, AES-256-GCM
+|https://deckvps.com/[Website]
+|Unknown
+
 |Dhrubok Infotech Services Ltd.
 |Sara Aftab Tower (11th floor), 29 Ring Road, Shyamoli, Dhaka 1207
 |Java, Spring Boot, JavaScript, React, Next.js, Android, iOS, Flutter
